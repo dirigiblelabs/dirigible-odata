@@ -30,7 +30,7 @@ platform is unaware of `/odata`.
 ## Build
 
 This project builds against a **released** platform version that already contains the
-`HostedEngineUris` SPI (Dirigible **15.0.0** or later). Set the target platform version via the
+`HostedEngineUris` SPI (currently **15.62.0**). Set the target platform version via the
 `dirigible.version` property in the root `pom.xml` (defaults to the version this project is released
 against).
 

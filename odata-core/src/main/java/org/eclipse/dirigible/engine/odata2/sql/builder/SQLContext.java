@@ -35,7 +35,7 @@ public class SQLContext {
      * Instantiates a new SQL context.
      */
     public SQLContext() {
-        databaseSystem = DatabaseSystem.DERBY;
+        databaseSystem = DatabaseSystem.H2;
     }
 
     /**

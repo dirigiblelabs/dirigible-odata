@@ -66,7 +66,7 @@ public class SQLOrderByClauseTest {
     @Test
     public void testSimpleOrderBy() throws Exception {
         SQLOrderByClause sqlOrderBy = createOrderByExpression("Status");
-        assertEquals("T0.STATUS ASC", sqlOrderBy.evaluate(null));
+        assertEquals("\"T0\".\"STATUS\" ASC", sqlOrderBy.evaluate(null));
     }
 
     /**
@@ -77,7 +77,7 @@ public class SQLOrderByClauseTest {
     @Test
     public void testOrderByWith2Cols() throws Exception {
         SQLOrderByClause sqlOrderBy = createOrderByExpression("Status, LogStart desc");
-        assertEquals("T0.STATUS ASC, T0.LOGSTART DESC", sqlOrderBy.evaluate(null));
+        assertEquals("\"T0\".\"STATUS\" ASC, \"T0\".\"LOGSTART\" DESC", sqlOrderBy.evaluate(null));
     }
 
     /**
@@ -88,7 +88,7 @@ public class SQLOrderByClauseTest {
     @Test
     public void testOrderByWith3Cols() throws Exception {
         SQLOrderByClause sqlOrderBy = createOrderByExpression("Status desc, LogEnd, LogStart desc");
-        assertEquals("T0.STATUS DESC, T0.LOGEND ASC, T0.LOGSTART DESC", sqlOrderBy.evaluate(null));
+        assertEquals("\"T0\".\"STATUS\" DESC, \"T0\".\"LOGEND\" ASC, \"T0\".\"LOGSTART\" DESC", sqlOrderBy.evaluate(null));
     }
 
     /**
@@ -106,7 +106,7 @@ public class SQLOrderByClauseTest {
         SQLSelectBuilder noop = new SQLSelectBuilder(tableMappingProvider);
         SQLOrderByClause sqlOrderBy = new SQLOrderByClause(noop, type, orderBy);
 
-        assertEquals("T0.MESSAGEGUID ASC", sqlOrderBy.evaluate(null));
+        assertEquals("\"T0\".\"MESSAGEGUID\" ASC", sqlOrderBy.evaluate(null));
     }
 
     /**

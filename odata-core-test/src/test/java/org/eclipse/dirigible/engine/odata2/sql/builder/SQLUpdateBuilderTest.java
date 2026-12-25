@@ -77,7 +77,7 @@ public final class SQLUpdateBuilderTest {
         assertNotNull(update);
         SQLStatement expression = update.build(null);
         String result = expression.sql();
-        Assert.assertEquals("UPDATE ENTITY4_TABLE SET ID4_3=? WHERE ID4_1=? AND ID4_2=?", result);
+        Assert.assertEquals("UPDATE \"ENTITY4_TABLE\" SET \"ID4_3\"=? WHERE \"ID4_1\"=? AND \"ID4_2\"=?", result);
 
         List<SQLStatementParam> params = expression.getStatementParams();
         // the values must be ordered as the elements in the query

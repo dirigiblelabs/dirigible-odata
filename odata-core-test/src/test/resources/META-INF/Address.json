@@ -1,7 +1,8 @@
 {
 	"edmType" : "Address",
 	"edmTypeFqn": "org.eclipse.dirigible.engine.odata2.sql.entities.Address",
-	"sqlTable" : " PUBLIC.ADDRESSES",
+	"sqlSchema" : "PUBLIC",
+	"sqlTable" : "ADDRESSES",
 	"Street" : "STREET",
 	"City" : "CITY",
 	"PostalCode" : "POSTAL_CODE",

@@ -94,11 +94,11 @@ public final class SQLWhereClauseTest {
         // Right
         SQLWhereClause where = createWhereClause("MessageGuid eq '1234'").and(new SQLWhereClause());
         assertParamListEquals(new String[] {"1234"}, where.getStatementParams());
-        assertEquals("T0.MESSAGEGUID = ?", where.getWhereClause());
+        assertEquals("\"T0\".\"MESSAGEGUID\" = ?", where.getWhereClause());
         // Left
         where = new SQLWhereClause().and(createWhereClause("MessageGuid eq '1234'"));
         assertParamListEquals(new String[] {"1234"}, where.getStatementParams());
-        assertEquals("T0.MESSAGEGUID = ?", where.getWhereClause());
+        assertEquals("\"T0\".\"MESSAGEGUID\" = ?", where.getWhereClause());
 
         //
         // 2 WHERE clauses with eq combined with AND
@@ -106,7 +106,7 @@ public final class SQLWhereClauseTest {
                 "Status eq 'SUCCESS' and MessageGuid eq '1234'");
 
         assertParamListEquals(new String[] {"SUCCESS", "1234"}, where.getStatementParams());
-        assertEquals("T0.STATUS = ? AND T0.MESSAGEGUID = ?", where.getWhereClause());
+        assertEquals("\"T0\".\"STATUS\" = ? AND \"T0\".\"MESSAGEGUID\" = ?", where.getWhereClause());
 
         //
         // 4 WHERE clauses combined with AND, an empty clause at different places
@@ -118,7 +118,8 @@ public final class SQLWhereClauseTest {
                                                           .and(createWhereClause("MessageGuid eq '0815'"));
 
         assertParamListEquals(new String[] {"1234", "SUCCESS", "sender", "0815"}, where.getStatementParams());
-        assertEquals("T0.MESSAGEGUID = ? AND T0.STATUS = ? AND T0.SENDER = ? AND T0.MESSAGEGUID = ?", where.getWhereClause());
+        assertEquals("\"T0\".\"MESSAGEGUID\" = ? AND \"T0\".\"STATUS\" = ? AND \"T0\".\"SENDER\" = ? AND \"T0\".\"MESSAGEGUID\" = ?",
+                where.getWhereClause());
 
     }
 
@@ -133,7 +134,7 @@ public final class SQLWhereClauseTest {
         assertTrue("Statement params are not expected for \"Is Null\" filter", where.getStatementParams()
                                                                                     .isEmpty());
 
-        assertEquals("Unexpected where clause generated for Null predicate", "T0.MESSAGEGUID IS NULL", where.getWhereClause());
+        assertEquals("Unexpected where clause generated for Null predicate", "\"T0\".\"MESSAGEGUID\" IS NULL", where.getWhereClause());
     }
 
     /**
@@ -147,7 +148,7 @@ public final class SQLWhereClauseTest {
         assertTrue("Statement params are not expected for \"Is Not Null\" filter", where.getStatementParams()
                                                                                         .isEmpty());
 
-        assertEquals("Unexpected where clause generated for Null predicate", "T0.MESSAGEGUID IS NOT NULL", where.getWhereClause());
+        assertEquals("Unexpected where clause generated for Null predicate", "\"T0\".\"MESSAGEGUID\" IS NOT NULL", where.getWhereClause());
     }
 
     /**
@@ -161,8 +162,8 @@ public final class SQLWhereClauseTest {
         assertTrue("Statement params are not expected filter with Null predicates only", where.getStatementParams()
                                                                                               .isEmpty());
 
-        assertEquals("Unexpected where clause generated for Null predicate", "T0.MESSAGEGUID IS NOT NULL AND T0.STATUS IS NULL",
-                where.getWhereClause());
+        assertEquals("Unexpected where clause generated for Null predicate",
+                "\"T0\".\"MESSAGEGUID\" IS NOT NULL AND \"T0\".\"STATUS\" IS NULL", where.getWhereClause());
     }
 
     /**
@@ -175,7 +176,7 @@ public final class SQLWhereClauseTest {
         SQLWhereClause where = createWhereClause("MessageGuid eq null").and(createWhereClause("Status eq 'SUCCESS'"));
         assertParamListEquals(new String[] {"SUCCESS"}, where.getStatementParams());
 
-        assertEquals("Unexpected where clause generated for Null predicate", "T0.MESSAGEGUID IS NULL AND T0.STATUS = ?",
+        assertEquals("Unexpected where clause generated for Null predicate", "\"T0\".\"MESSAGEGUID\" IS NULL AND \"T0\".\"STATUS\" = ?",
                 where.getWhereClause());
     }
 
@@ -192,11 +193,11 @@ public final class SQLWhereClauseTest {
         // Right
         SQLWhereClause where = createWhereClause("MessageGuid eq '1234'").or(new SQLWhereClause());
         assertParamListEquals(new String[] {"1234"}, where.getStatementParams());
-        assertEquals("T0.MESSAGEGUID = ?", where.getWhereClause());
+        assertEquals("\"T0\".\"MESSAGEGUID\" = ?", where.getWhereClause());
         // Left
         where = new SQLWhereClause().or(createWhereClause("MessageGuid eq '1234'"));
         assertParamListEquals(new String[] {"1234"}, where.getStatementParams());
-        assertEquals("T0.MESSAGEGUID = ?", where.getWhereClause());
+        assertEquals("\"T0\".\"MESSAGEGUID\" = ?", where.getWhereClause());
 
         //
         // 2 WHERE clauses with eq combined with OR
@@ -204,7 +205,7 @@ public final class SQLWhereClauseTest {
                 "Status eq 'SUCCESS' or MessageGuid eq '1234'");
 
         assertParamListEquals(new String[] {"SUCCESS", "1234"}, where.getStatementParams());
-        assertEquals("T0.STATUS = ? OR T0.MESSAGEGUID = ?", where.getWhereClause());
+        assertEquals("\"T0\".\"STATUS\" = ? OR \"T0\".\"MESSAGEGUID\" = ?", where.getWhereClause());
 
     }
 
@@ -220,7 +221,7 @@ public final class SQLWhereClauseTest {
                 "toupper(Status) eq 'SUCCESS' and tolower(MessageGuid) eq '4711'");
 
         assertParamListEquals(new String[] {"SUCCESS", "4711"}, where.getStatementParams());
-        assertEquals("UPPER(T0.STATUS) = ? AND LOWER(T0.MESSAGEGUID) = ?", where.getWhereClause());
+        assertEquals("UPPER(\"T0\".\"STATUS\") = ? AND LOWER(\"T0\".\"MESSAGEGUID\") = ?", where.getWhereClause());
     }
 
     /**
@@ -232,7 +233,7 @@ public final class SQLWhereClauseTest {
     public void testFilterFunctionToUpperAppliedTwice() throws Exception {
         SQLWhereClause where = createWhereClause( //
                 "toupper(MessageGuid) eq  tolower(MessageGuid)");
-        assertEquals("UPPER(T0.MESSAGEGUID) = LOWER(T0.MESSAGEGUID)", where.getWhereClause());
+        assertEquals("UPPER(\"T0\".\"MESSAGEGUID\") = LOWER(\"T0\".\"MESSAGEGUID\")", where.getWhereClause());
     }
 
     /**
@@ -245,7 +246,7 @@ public final class SQLWhereClauseTest {
         SQLWhereClause where = createWhereClause( //
                 "concat(MessageGuid, 'test')");
         assertParamListEquals(new String[] {"test"}, where.getStatementParams());
-        assertEquals("CONCAT(T0.MESSAGEGUID,?)", where.getWhereClause());
+        assertEquals("CONCAT(\"T0\".\"MESSAGEGUID\",?)", where.getWhereClause());
     }
 
     /**
@@ -258,7 +259,7 @@ public final class SQLWhereClauseTest {
         SQLWhereClause where = createWhereClause( //
                 "concat('test', MessageGuid)");
         assertParamListEquals(new String[] {"test"}, where.getStatementParams());
-        assertEquals("CONCAT(?,T0.MESSAGEGUID)", where.getWhereClause());
+        assertEquals("CONCAT(?,\"T0\".\"MESSAGEGUID\")", where.getWhereClause());
     }
 
     /**
@@ -272,7 +273,7 @@ public final class SQLWhereClauseTest {
                 "concat(MessageGuid, MessageGuid)");
         assertEquals(0, where.getStatementParams()
                              .size());
-        assertEquals("CONCAT(T0.MESSAGEGUID,T0.MESSAGEGUID)", where.getWhereClause());
+        assertEquals("CONCAT(\"T0\".\"MESSAGEGUID\",\"T0\".\"MESSAGEGUID\")", where.getWhereClause());
     }
 
     /**
@@ -286,7 +287,7 @@ public final class SQLWhereClauseTest {
                 "length(MessageGuid)");
         assertEquals(0, where.getStatementParams()
                              .size());
-        assertEquals("LENGTH(T0.MESSAGEGUID)", where.getWhereClause());
+        assertEquals("LENGTH(\"T0\".\"MESSAGEGUID\")", where.getWhereClause());
     }
 
     /**
@@ -355,7 +356,7 @@ public final class SQLWhereClauseTest {
         SQLWhereClause where = createWhereClause("Status eq 'ERROR' and startswith(MessageGuid, 'fl')");
 
         assertParamListEquals(new String[] {"ERROR", "fl%"}, where.getStatementParams());
-        assertEquals("T0.STATUS = ? AND T0.MESSAGEGUID LIKE ?", where.getWhereClause());
+        assertEquals("\"T0\".\"STATUS\" = ? AND \"T0\".\"MESSAGEGUID\" LIKE ?", where.getWhereClause());
     }
 
     /**
@@ -378,7 +379,7 @@ public final class SQLWhereClauseTest {
     public void testFilterFunctionEndsWith() throws Exception {
         SQLWhereClause where = createWhereClause("Status eq 'ERROR' and endswith(MessageGuid, 'fl')");
         assertParamListEquals(new String[] {"ERROR", "%fl"}, where.getStatementParams());
-        assertEquals("T0.STATUS = ? AND T0.MESSAGEGUID LIKE ?", where.getWhereClause());
+        assertEquals("\"T0\".\"STATUS\" = ? AND \"T0\".\"MESSAGEGUID\" LIKE ?", where.getWhereClause());
     }
 
     /**
@@ -388,7 +389,7 @@ public final class SQLWhereClauseTest {
      */
     public void testFilterFunctionSubtringOf() throws Exception {
         SQLWhereClause where = createWhereClause("Status eq 'ERROR' and substringof('fl', MessageGuid)");
-        assertEquals("T0.STATUS = ? AND T0.MESSAGEGUID LIKE ?", where.getWhereClause());
+        assertEquals("\"T0\".\"STATUS\" = ? AND \"T0\".\"MESSAGEGUID\" LIKE ?", where.getWhereClause());
     }
 
     /**
@@ -403,7 +404,7 @@ public final class SQLWhereClauseTest {
         SQLWhereClause where = createWhereClause( //
                 String.format("Status ne 'ERROR' and LogEnd lt datetime'%s'", date));
 
-        assertEquals("T0.STATUS <> ? AND T0.LOGEND < ?", where.getWhereClause());
+        assertEquals("\"T0\".\"STATUS\" <> ? AND \"T0\".\"LOGEND\" < ?", where.getWhereClause());
         assertEquals("ERROR", where.getParamAt(0)
                                    .getValue());
         assertTrue(where.getParamAt(1)
@@ -430,7 +431,7 @@ public final class SQLWhereClauseTest {
         SQLWhereClause where = createWhereClause( //
                 String.format("Status eq 'FAILED' and LogEnd ge datetime'%s' and LogEnd lt datetime'%s'", from, to));
 
-        assertEquals("T0.STATUS = ? AND T0.LOGEND >= ? AND T0.LOGEND < ?", where.getWhereClause());
+        assertEquals("\"T0\".\"STATUS\" = ? AND \"T0\".\"LOGEND\" >= ? AND \"T0\".\"LOGEND\" < ?", where.getWhereClause());
         assertTrue(where.getParamAt(1)
                         .getValue() instanceof Calendar);
         assertTrue(where.getParamAt(2)
@@ -465,7 +466,8 @@ public final class SQLWhereClauseTest {
                 "Status eq 'ERROR' and ( Sender eq 'From' and Receiver eq 'To' ) and Status eq 'RETRY'");
 
         assertParamListEquals(new String[] {"ERROR", "From", "To", "RETRY"}, where.getStatementParams());
-        assertEquals("T0.STATUS = ? AND T0.SENDER = ? AND T0.RECEIVER = ? AND T0.STATUS = ?", where.getWhereClause());
+        assertEquals("\"T0\".\"STATUS\" = ? AND \"T0\".\"SENDER\" = ? AND \"T0\".\"RECEIVER\" = ? AND \"T0\".\"STATUS\" = ?",
+                where.getWhereClause());
 
         /////////////////////////////////////////
         // a OR ( b AND c ) OR d
@@ -473,7 +475,8 @@ public final class SQLWhereClauseTest {
                 "Status eq 'ERROR' or ( Sender eq 'From' and Receiver eq 'To' ) or Status eq 'RETRY'");
 
         assertParamListEquals(new String[] {"ERROR", "From", "To", "RETRY"}, where.getStatementParams());
-        assertEquals("T0.STATUS = ? OR T0.SENDER = ? AND T0.RECEIVER = ? OR T0.STATUS = ?", where.getWhereClause());
+        assertEquals("\"T0\".\"STATUS\" = ? OR \"T0\".\"SENDER\" = ? AND \"T0\".\"RECEIVER\" = ? OR \"T0\".\"STATUS\" = ?",
+                where.getWhereClause());
 
         /////////////////////////////////////////
         // a OR b AND c OR d
@@ -481,7 +484,8 @@ public final class SQLWhereClauseTest {
                 "Status eq 'ERROR' or Sender eq 'From' and Receiver eq 'To' or Status eq 'RETRY'");
 
         assertParamListEquals(new String[] {"ERROR", "From", "To", "RETRY"}, where.getStatementParams());
-        assertEquals("T0.STATUS = ? OR T0.SENDER = ? AND T0.RECEIVER = ? OR T0.STATUS = ?", where.getWhereClause());
+        assertEquals("\"T0\".\"STATUS\" = ? OR \"T0\".\"SENDER\" = ? AND \"T0\".\"RECEIVER\" = ? OR \"T0\".\"STATUS\" = ?",
+                where.getWhereClause());
 
         /////////////////////////////////////////
         // ( a OR b ) AND ( c OR d )
@@ -489,7 +493,8 @@ public final class SQLWhereClauseTest {
                 "(Status eq 'ERROR' or Sender eq 'From') and (Receiver eq 'To' or Status eq 'RETRY')");
 
         assertParamListEquals(new String[] {"ERROR", "From", "To", "RETRY"}, where.getStatementParams());
-        assertEquals("(T0.STATUS = ? OR T0.SENDER = ?) AND (T0.RECEIVER = ? OR T0.STATUS = ?)", where.getWhereClause());
+        assertEquals("(\"T0\".\"STATUS\" = ? OR \"T0\".\"SENDER\" = ?) AND (\"T0\".\"RECEIVER\" = ? OR \"T0\".\"STATUS\" = ?)",
+                where.getWhereClause());
 
         /////////////////////////////////////////
         // ( NOT ( a ) OR b ) AND NOT c OR d
@@ -497,7 +502,8 @@ public final class SQLWhereClauseTest {
                 "( not ( Status eq 'ERROR' ) or Sender eq 'From' ) and not ( Receiver eq 'To' ) or Status eq 'RETRY'");
 
         assertParamListEquals(new String[] {"ERROR", "From", "To", "RETRY"}, where.getStatementParams());
-        assertEquals("(NOT(T0.STATUS = ?) OR T0.SENDER = ?) AND NOT(T0.RECEIVER = ?) OR T0.STATUS = ?", where.getWhereClause());
+        assertEquals("(NOT(\"T0\".\"STATUS\" = ?) OR \"T0\".\"SENDER\" = ?) AND NOT(\"T0\".\"RECEIVER\" = ?) OR \"T0\".\"STATUS\" = ?",
+                where.getWhereClause());
 
         /////////////////////////////////////////
         // ( a OR NOT b ) AND NOT ( c OR d )
@@ -505,7 +511,8 @@ public final class SQLWhereClauseTest {
                 "( Status eq 'ERROR' or not ( Sender eq 'From' ) ) and not ( Receiver eq 'To' or Status eq 'RETRY' )");
 
         assertParamListEquals(new String[] {"ERROR", "From", "To", "RETRY"}, where.getStatementParams());
-        assertEquals("(T0.STATUS = ? OR NOT(T0.SENDER = ?)) AND NOT(T0.RECEIVER = ? OR T0.STATUS = ?)", where.getWhereClause());
+        assertEquals("(\"T0\".\"STATUS\" = ? OR NOT(\"T0\".\"SENDER\" = ?)) AND NOT(\"T0\".\"RECEIVER\" = ? OR \"T0\".\"STATUS\" = ?)",
+                where.getWhereClause());
 
     }
 
@@ -522,7 +529,7 @@ public final class SQLWhereClauseTest {
         SQLWhereClause where = createWhereClause( //
                 String.format("Status eq 'FAILED' and LogEnd gt datetime'%s' and LogEnd le datetime'%s'", from, to));
 
-        assertEquals("T0.STATUS = ? AND T0.LOGEND > ? AND T0.LOGEND <= ?", where.getWhereClause());
+        assertEquals("\"T0\".\"STATUS\" = ? AND \"T0\".\"LOGEND\" > ? AND \"T0\".\"LOGEND\" <= ?", where.getWhereClause());
         assertTrue(where.getParamAt(1)
                         .getValue() instanceof Calendar);
         assertTrue(where.getParamAt(2)

@@ -121,7 +121,8 @@ public class SQLJoinClauseTest {
 
         SQLJoinClause join = new SQLJoinClause(noop, uda, mpl);
         SQLQueryTestUtils.grantTableAliasForStructuralTypeInQuery(noop, uda);
-        assertEquals("LEFT JOIN ITOP_MPLUSERDEFINEDATTRIBUTE AS T0 ON T0.HEADER_ID = T1.ID", join.evaluate(context));
+        assertEquals("LEFT JOIN \"ITOP_MPLUSERDEFINEDATTRIBUTE\" AS \"T0\" ON \"T0\".\"HEADER_ID\" = \"T1\".\"ID\"",
+                join.evaluate(context));
     }
 
     /**

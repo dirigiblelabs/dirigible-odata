@@ -5,7 +5,7 @@
 	<parent>
 		<groupId>org.eclipse.dirigible</groupId>
 		<artifactId>dirigible-odata-extracted-parent</artifactId>
-		<version>14.17.0-SNAPSHOT</version>
+		<version>15.62.0-SNAPSHOT</version>
 		<relativePath>../pom.xml</relativePath>
 	</parent>
 
@@ -83,6 +83,25 @@
 			<groupId>com.codbex.olingo</groupId>
 			<artifactId>olingo-odata2-annotation-processor-api</artifactId>
 			<version>${olingo.version}</version>
+		</dependency>
+		<!-- The SQL dialects are separate platform modules, found through the ServiceLoader -->
+		<dependency>
+			<groupId>org.eclipse.dirigible</groupId>
+			<artifactId>dirigible-database-sql-h2</artifactId>
+			<version>${dirigible.version}</version>
+			<scope>test</scope>
+		</dependency>
+		<dependency>
+			<groupId>org.eclipse.dirigible</groupId>
+			<artifactId>dirigible-database-sql-hana</artifactId>
+			<version>${dirigible.version}</version>
+			<scope>test</scope>
+		</dependency>
+		<dependency>
+			<groupId>org.eclipse.dirigible</groupId>
+			<artifactId>dirigible-database-sql-postgres</artifactId>
+			<version>${dirigible.version}</version>
+			<scope>test</scope>
 		</dependency>
 	</dependencies>
 

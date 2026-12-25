@@ -81,12 +81,12 @@ public class SQLSelectBuilderExpandTest {
 
         SQLSelectBuilder q = builder.buildSelectEntitySetQuery(uriInfo, null);
         SQLContext context = new SQLContext();
-        String expected = "SELECT T0.MESSAGEGUID AS \"MESSAGEGUID_T0\", T0.LOGSTART AS \"LOGSTART_T0\", "
-                + "T0.LOGEND AS \"LOGEND_T0\", T0.SENDER AS \"SENDER_T0\", T0.RECEIVER AS \"RECEIVER_T0\", "
-                + "T0.STATUS AS \"STATUS_T0\", T0.MESSAGEGUID AS \"MESSAGEGUID_T0\", T1.ID AS \"ID_T1\", "
-                + "T1.NAME AS \"NAME_T1\", T1.VALUE AS \"VALUE_T1\" " + "FROM MPLHEADER AS T0 "
-                + "LEFT JOIN ITOP_MPLUSERDEFINEDATTRIBUTE AS T1 ON T1.HEADER_ID = T0.ID "
-                + "ORDER BY T0.MESSAGEGUID ASC FETCH FIRST 1000 ROWS ONLY";
+        String expected = "SELECT \"T0\".\"MESSAGEGUID\" AS \"MESSAGEGUID_T0\", \"T0\".\"LOGSTART\" AS \"LOGSTART_T0\", "
+                + "\"T0\".\"LOGEND\" AS \"LOGEND_T0\", \"T0\".\"SENDER\" AS \"SENDER_T0\", \"T0\".\"RECEIVER\" AS \"RECEIVER_T0\", "
+                + "\"T0\".\"STATUS\" AS \"STATUS_T0\", \"T0\".\"MESSAGEGUID\" AS \"MESSAGEGUID_T0\", \"T1\".\"ID\" AS \"ID_T1\", "
+                + "\"T1\".\"NAME\" AS \"NAME_T1\", \"T1\".\"VALUE\" AS \"VALUE_T1\" " + "FROM \"MPLHEADER\" AS \"T0\" "
+                + "LEFT JOIN \"ITOP_MPLUSERDEFINEDATTRIBUTE\" AS \"T1\" ON \"T1\".\"HEADER_ID\" = \"T0\".\"ID\" "
+                + "ORDER BY \"T0\".\"MESSAGEGUID\" ASC LIMIT 1000";
         assertEquals(expected, q.buildSelect(context));
     }
 
@@ -105,10 +105,12 @@ public class SQLSelectBuilderExpandTest {
 
         SQLSelectBuilder q = builder.buildSelectEntitySetQuery(uriInfo, null);
         SQLContext context = new SQLContext();
-        String expected = "SELECT T0.ID4_1 AS \"ID4_1_T0\", T0.ID4_2 AS \"ID4_2_T0\", T0.ID4_3 AS \"ID4_3_T0\", T1.ID5 AS \"ID5_T1\", "
-                + "T1.FK_ID4_1 AS \"FK_ID4_1_T1\", T1.FK_ID4_2 AS \"FK_ID4_2_T1\" " + "FROM ENTITY4_TABLE AS T0 "
-                + "LEFT JOIN ENTITY5_TABLE AS T1 ON T1.FK_ID4_1 = T0.ID4_1 AND T1.FK_ID4_2 = T0.ID4_2 "
-                + "ORDER BY T0.ID4_1 ASC, T0.ID4_2 ASC FETCH FIRST 1000 ROWS ONLY";
+        String expected =
+                "SELECT \"T0\".\"ID4_1\" AS \"ID4_1_T0\", \"T0\".\"ID4_2\" AS \"ID4_2_T0\", \"T0\".\"ID4_3\" AS \"ID4_3_T0\", \"T1\".\"ID5\" AS \"ID5_T1\", "
+                        + "\"T1\".\"FK_ID4_1\" AS \"FK_ID4_1_T1\", \"T1\".\"FK_ID4_2\" AS \"FK_ID4_2_T1\" "
+                        + "FROM \"ENTITY4_TABLE\" AS \"T0\" "
+                        + "LEFT JOIN \"ENTITY5_TABLE\" AS \"T1\" ON \"T1\".\"FK_ID4_1\" = \"T0\".\"ID4_1\" AND \"T1\".\"FK_ID4_2\" = \"T0\".\"ID4_2\" "
+                        + "ORDER BY \"T0\".\"ID4_1\" ASC, \"T0\".\"ID4_2\" ASC LIMIT 1000";
         assertEquals(expected, q.buildSelect(context));
     }
 
@@ -128,10 +130,12 @@ public class SQLSelectBuilderExpandTest {
         SQLSelectBuilder q = builder.buildSelectEntitySetQuery(uriInfo, null);
         SQLContext context = new SQLContext();
 
-        String expected = "SELECT T0.ID5 AS \"ID5_T0\", T0.FK_ID4_1 AS \"FK_ID4_1_T0\", T0.FK_ID4_2 AS \"FK_ID4_2_T0\", "
-                + "T1.ID4_1 AS \"ID4_1_T1\", T1.ID4_2 AS \"ID4_2_T1\", " + "T1.ID4_3 AS \"ID4_3_T1\" " + "FROM ENTITY5_TABLE AS T0 "
-                + "LEFT JOIN ENTITY4_TABLE AS T1 ON T1.ID4_1 = T0.FK_ID4_1 AND T1.ID4_2 = T0.FK_ID4_2 "
-                + "ORDER BY T0.ID5 ASC FETCH FIRST 1000 ROWS ONLY";
+        String expected =
+                "SELECT \"T0\".\"ID5\" AS \"ID5_T0\", \"T0\".\"FK_ID4_1\" AS \"FK_ID4_1_T0\", \"T0\".\"FK_ID4_2\" AS \"FK_ID4_2_T0\", "
+                        + "\"T1\".\"ID4_1\" AS \"ID4_1_T1\", \"T1\".\"ID4_2\" AS \"ID4_2_T1\", " + "\"T1\".\"ID4_3\" AS \"ID4_3_T1\" "
+                        + "FROM \"ENTITY5_TABLE\" AS \"T0\" "
+                        + "LEFT JOIN \"ENTITY4_TABLE\" AS \"T1\" ON \"T1\".\"ID4_1\" = \"T0\".\"FK_ID4_1\" AND \"T1\".\"ID4_2\" = \"T0\".\"FK_ID4_2\" "
+                        + "ORDER BY \"T0\".\"ID5\" ASC LIMIT 1000";
         assertEquals(expected, q.buildSelect(context));
     }
 
@@ -152,9 +156,10 @@ public class SQLSelectBuilderExpandTest {
         SQLContext context = new SQLContext();
 
         String expected =
-                "SELECT T0.ID AS \"ID_T0\", T0.NAME AS \"NAME_T0\", T0.VALUE AS \"VALUE_T0\", T1.MESSAGEGUID AS \"MESSAGEGUID_T1\", T1.LOGSTART AS \"LOGSTART_T1\", T1.LOGEND AS \"LOGEND_T1\", T1.SENDER AS \"SENDER_T1\", T1.RECEIVER AS \"RECEIVER_T1\", T1.STATUS AS \"STATUS_T1\", T1.MESSAGEGUID AS \"MESSAGEGUID_T1\" "
-                        + "FROM ITOP_MPLUSERDEFINEDATTRIBUTE AS T0 " + "LEFT JOIN MPLHEADER AS T1 ON T1.ID = T0.HEADER_ID "
-                        + "ORDER BY T0.ID ASC FETCH FIRST 1000 ROWS ONLY";
+                "SELECT \"T0\".\"ID\" AS \"ID_T0\", \"T0\".\"NAME\" AS \"NAME_T0\", \"T0\".\"VALUE\" AS \"VALUE_T0\", \"T1\".\"MESSAGEGUID\" AS \"MESSAGEGUID_T1\", \"T1\".\"LOGSTART\" AS \"LOGSTART_T1\", \"T1\".\"LOGEND\" AS \"LOGEND_T1\", \"T1\".\"SENDER\" AS \"SENDER_T1\", \"T1\".\"RECEIVER\" AS \"RECEIVER_T1\", \"T1\".\"STATUS\" AS \"STATUS_T1\", \"T1\".\"MESSAGEGUID\" AS \"MESSAGEGUID_T1\" "
+                        + "FROM \"ITOP_MPLUSERDEFINEDATTRIBUTE\" AS \"T0\" "
+                        + "LEFT JOIN \"MPLHEADER\" AS \"T1\" ON \"T1\".\"ID\" = \"T0\".\"HEADER_ID\" "
+                        + "ORDER BY \"T0\".\"ID\" ASC LIMIT 1000";
         assertEquals(expected, q.buildSelect(context));
     }
 
@@ -175,9 +180,10 @@ public class SQLSelectBuilderExpandTest {
         SQLSelectBuilder q = builder.buildSelectEntitySetQuery(uriInfo, null);
         SQLContext context = new SQLContext();
         String expected =
-                "SELECT T0.ID AS \"ID_T0\", T0.NAME AS \"NAME_T0\", T0.VALUE AS \"VALUE_T0\", T1.MESSAGEGUID AS \"MESSAGEGUID_T1\", T1.LOGSTART AS \"LOGSTART_T1\", T1.LOGEND AS \"LOGEND_T1\", T1.SENDER AS \"SENDER_T1\", T1.RECEIVER AS \"RECEIVER_T1\", T1.STATUS AS \"STATUS_T1\", T1.MESSAGEGUID AS \"MESSAGEGUID_T1\" "
-                        + "FROM ITOP_MPLUSERDEFINEDATTRIBUTE AS T0 " + "LEFT JOIN MPLHEADER AS T1 ON T1.ID = T0.HEADER_ID "
-                        + "WHERE T1.MESSAGEGUID = ? " + "ORDER BY T0.ID ASC FETCH FIRST 1000 ROWS ONLY";
+                "SELECT \"T0\".\"ID\" AS \"ID_T0\", \"T0\".\"NAME\" AS \"NAME_T0\", \"T0\".\"VALUE\" AS \"VALUE_T0\", \"T1\".\"MESSAGEGUID\" AS \"MESSAGEGUID_T1\", \"T1\".\"LOGSTART\" AS \"LOGSTART_T1\", \"T1\".\"LOGEND\" AS \"LOGEND_T1\", \"T1\".\"SENDER\" AS \"SENDER_T1\", \"T1\".\"RECEIVER\" AS \"RECEIVER_T1\", \"T1\".\"STATUS\" AS \"STATUS_T1\", \"T1\".\"MESSAGEGUID\" AS \"MESSAGEGUID_T1\" "
+                        + "FROM \"ITOP_MPLUSERDEFINEDATTRIBUTE\" AS \"T0\" "
+                        + "LEFT JOIN \"MPLHEADER\" AS \"T1\" ON \"T1\".\"ID\" = \"T0\".\"HEADER_ID\" " + "WHERE \"T1\".\"MESSAGEGUID\" = ? "
+                        + "ORDER BY \"T0\".\"ID\" ASC LIMIT 1000";
         assertEquals(expected, q.buildSelect(context));
     }
 
@@ -197,10 +203,11 @@ public class SQLSelectBuilderExpandTest {
 
         SQLSelectBuilder q = builder.buildSelectEntitySetQuery(uriInfo, null);
         SQLContext context = new SQLContext();
-        String expected = "SELECT T0.ID5 AS \"ID5_T0\", T0.FK_ID4_1 AS \"FK_ID4_1_T0\", "
-                + "T0.FK_ID4_2 AS \"FK_ID4_2_T0\", T1.ID4_1 AS \"ID4_1_T1\", T1.ID4_2 AS \"ID4_2_T1\", " + "T1.ID4_3 AS \"ID4_3_T1\" "
-                + "FROM ENTITY5_TABLE AS T0 " + "LEFT JOIN ENTITY4_TABLE AS T1 ON T1.ID4_1 = T0.FK_ID4_1 AND T1.ID4_2 = T0.FK_ID4_2 "
-                + "WHERE T1.ID4_1 = ? AND T1.ID4_2 = ? " + "ORDER BY T0.ID5 ASC FETCH FIRST 1000 ROWS ONLY";
+        String expected = "SELECT \"T0\".\"ID5\" AS \"ID5_T0\", \"T0\".\"FK_ID4_1\" AS \"FK_ID4_1_T0\", "
+                + "\"T0\".\"FK_ID4_2\" AS \"FK_ID4_2_T0\", \"T1\".\"ID4_1\" AS \"ID4_1_T1\", \"T1\".\"ID4_2\" AS \"ID4_2_T1\", "
+                + "\"T1\".\"ID4_3\" AS \"ID4_3_T1\" " + "FROM \"ENTITY5_TABLE\" AS \"T0\" "
+                + "LEFT JOIN \"ENTITY4_TABLE\" AS \"T1\" ON \"T1\".\"ID4_1\" = \"T0\".\"FK_ID4_1\" AND \"T1\".\"ID4_2\" = \"T0\".\"FK_ID4_2\" "
+                + "WHERE \"T1\".\"ID4_1\" = ? AND \"T1\".\"ID4_2\" = ? " + "ORDER BY \"T0\".\"ID5\" ASC LIMIT 1000";
         assertEquals(expected, q.buildSelect(context));
     }
 
@@ -218,15 +225,18 @@ public class SQLSelectBuilderExpandTest {
     //
     // SQLSelectBuilder q = builder.buildSelectEntitySetQuery(uriInfo, null);
     // SQLContext context = new SQLContext();
-    // String expected = "SELECT T0.MESSAGEGUID AS MESSAGEGUID_T0,"
-    // + " T0.LOGSTART AS LOGSTART_T0, T0.LOGEND AS LOGEND_T0, T0.SENDER AS SENDER_T0,"
-    // + " T0.RECEIVER AS RECEIVER_T0, T0.STATUS AS STATUS_T0,"
-    // + " T0.MESSAGEGUID AS MESSAGEGUID_T0, T1.ID AS ID_T1, T1.NAME AS NAME_T1," + " T1.VALUE AS
+    // String expected = "SELECT \"T0\".\"MESSAGEGUID\" AS MESSAGEGUID_T0,"
+    // + " \"T0\".\"LOGSTART\" AS LOGSTART_T0, \"T0\".\"LOGEND\" AS LOGEND_T0, \"T0\".\"SENDER\" AS
+    // SENDER_T0,"
+    // + " \"T0\".\"RECEIVER\" AS RECEIVER_T0, \"T0\".\"STATUS\" AS STATUS_T0,"
+    // + " \"T0\".\"MESSAGEGUID\" AS MESSAGEGUID_T0, \"T1\".\"ID\" AS ID_T1, \"T1\".\"NAME\" AS
+    // NAME_T1," + " T1.VALUE AS
     // VALUE_T1"
-    // + " FROM MPLHEADER AS T0" //
-    // + " LEFT JOIN ITOP_MPLUSERDEFINEDATTRIBUTE AS T1 ON T1.HEADER_ID = T0.ID" //
-    // + " WHERE T0.MESSAGEGUID = ? AND T1.NAME = ?" //
-    // + " FETCH FIRST 1000 ROWS ONLY";
+    // + " FROM \"MPLHEADER\" AS \"T0\"" //
+    // + " LEFT JOIN \"ITOP_MPLUSERDEFINEDATTRIBUTE\" AS \"T1\" ON \"T1\".\"HEADER_ID\" = \"T0\".\"ID\""
+    // //
+    // + " WHERE \"T0\".\"MESSAGEGUID\" = ? AND \"T1\".\"NAME\" = ?" //
+    // + " LIMIT 1000";
     // assertEquals(expected, q.buildSelect(context));
     // }
 
@@ -246,14 +256,14 @@ public class SQLSelectBuilderExpandTest {
 
         SQLSelectBuilder q = builder.buildSelectEntitySetQuery(uriInfo, null);
         SQLContext context = new SQLContext();
-        String expected =
-                "SELECT T0.MESSAGEGUID AS MESSAGEGUID_T0," + " T0.LOGSTART AS LOGSTART_T0, T0.LOGEND AS LOGEND_T0, T0.SENDER AS SENDER_T0,"
-                        + " T0.RECEIVER AS RECEIVER_T0, T0.STATUS AS STATUS_T0,"
-                        + " T0.MESSAGEGUID AS MESSAGEGUID_T0, T1.ID AS ID_T1, T1.NAME AS NAME_T1," + " T1.VALUE AS VALUE_T1"
-                        + " FROM MPLHEADER AS T0" //
-                        + " LEFT JOIN ITOP_MPLUSERDEFINEDATTRIBUTE AS T1 ON T1.HEADER_ID = T0.ID" //
-                        + " WHERE T0.MESSAGEGUID = ? AND T1.NAME = ?" //
-                        + " FETCH FIRST 1000 ROWS ONLY";
+        String expected = "SELECT \"T0\".\"MESSAGEGUID\" AS MESSAGEGUID_T0,"
+                + " \"T0\".\"LOGSTART\" AS LOGSTART_T0, \"T0\".\"LOGEND\" AS LOGEND_T0, \"T0\".\"SENDER\" AS SENDER_T0,"
+                + " \"T0\".\"RECEIVER\" AS RECEIVER_T0, \"T0\".\"STATUS\" AS STATUS_T0,"
+                + " \"T0\".\"MESSAGEGUID\" AS MESSAGEGUID_T0, \"T1\".\"ID\" AS ID_T1, \"T1\".\"NAME\" AS NAME_T1,"
+                + " \"T1\".\"VALUE\" AS VALUE_T1" + " FROM \"MPLHEADER\" AS \"T0\"" //
+                + " LEFT JOIN \"ITOP_MPLUSERDEFINEDATTRIBUTE\" AS \"T1\" ON \"T1\".\"HEADER_ID\" = \"T0\".\"ID\"" //
+                + " WHERE \"T0\".\"MESSAGEGUID\" = ? AND \"T1\".\"NAME\" = ?" //
+                + " LIMIT 1000";
         assertEquals(expected, q.buildSelect(context));
     }
 
@@ -278,14 +288,14 @@ public class SQLSelectBuilderExpandTest {
 
         SQLSelectBuilder q = builder.buildSelectEntitySetQuery(uriInfo, null);
         SQLContext context = new SQLContext();
-        String expected =
-                "SELECT T0.MESSAGEGUID AS MESSAGEGUID_T0," + " T0.LOGSTART AS LOGSTART_T0, T0.LOGEND AS LOGEND_T0, T0.SENDER AS SENDER_T0,"
-                        + " T0.RECEIVER AS RECEIVER_T0, T0.STATUS AS STATUS_T0,"
-                        + " T0.MESSAGEGUID AS MESSAGEGUID_T0, T1.ID AS ID_T1, T1.NAME AS NAME_T1," + " T1.VALUE AS VALUE_T1"
-                        + " FROM MPLHEADER AS T0" //
-                        + " LEFT JOIN ITOP_MPLUSERDEFINEDATTRIBUTE AS T1 ON T1.HEADER_ID = T0.ID" //
-                        + " WHERE T0.MESSAGEGUID = ? AND T1.NAME = ?" //
-                        + " FETCH FIRST 1000 ROWS ONLY";
+        String expected = "SELECT \"T0\".\"MESSAGEGUID\" AS MESSAGEGUID_T0,"
+                + " \"T0\".\"LOGSTART\" AS LOGSTART_T0, \"T0\".\"LOGEND\" AS LOGEND_T0, \"T0\".\"SENDER\" AS SENDER_T0,"
+                + " \"T0\".\"RECEIVER\" AS RECEIVER_T0, \"T0\".\"STATUS\" AS STATUS_T0,"
+                + " \"T0\".\"MESSAGEGUID\" AS MESSAGEGUID_T0, \"T1\".\"ID\" AS ID_T1, \"T1\".\"NAME\" AS NAME_T1,"
+                + " \"T1\".\"VALUE\" AS VALUE_T1" + " FROM \"MPLHEADER\" AS \"T0\"" //
+                + " LEFT JOIN \"ITOP_MPLUSERDEFINEDATTRIBUTE\" AS \"T1\" ON \"T1\".\"HEADER_ID\" = \"T0\".\"ID\"" //
+                + " WHERE \"T0\".\"MESSAGEGUID\" = ? AND \"T1\".\"NAME\" = ?" //
+                + " LIMIT 1000";
         assertEquals(expected, q.buildSelect(context));
     }
 

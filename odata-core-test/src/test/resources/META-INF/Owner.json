@@ -1,7 +1,8 @@
 {
 	"edmType" : "Owner",
 	"edmTypeFqn": "org.eclipse.dirigible.engine.odata2.sql.entities.Owner",
-	"sqlTable" : " PUBLIC.OWNERS",
+	"sqlSchema" : "PUBLIC",
+	"sqlTable" : "OWNERS",
 	"FirstName" : "FIRSTNAME",
 	"LastName" : "LASTNAME",
 	"PurchaseDate" : "PURCHASE_DATE",
