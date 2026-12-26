@@ -45,8 +45,7 @@ import static org.junit.Assert.*;
 public class SQLSelectBuilderTest {
 
     /** The Constant SERVER_SIDE_PAGING_DEFAULT_SUFFIX. */
-    private static final String SERVER_SIDE_PAGING_DEFAULT_SUFFIX =
-            String.format(" FETCH FIRST %d ROWS ONLY", SQLQueryBuilder.DEFAULT_SERVER_PAGING_SIZE);
+    private static final String SERVER_SIDE_PAGING_DEFAULT_SUFFIX = String.format(" LIMIT %d", SQLQueryBuilder.DEFAULT_SERVER_PAGING_SIZE);
 
     /** The provider. */
     AnnotationEdmProvider provider;
@@ -256,7 +255,7 @@ public class SQLSelectBuilderTest {
                 "SELECT \"T0\".\"MESSAGEGUID\" AS \"MESSAGEGUID_T0\", \"T0\".\"LOGSTART\" AS \"LOGSTART_T0\", \"T0\".\"LOGEND\" AS \"LOGEND_T0\", "
                         + "\"T0\".\"SENDER\" AS \"SENDER_T0\", \"T0\".\"RECEIVER\" AS \"RECEIVER_T0\", \"T0\".\"STATUS\" AS \"STATUS_T0\", "
                         + "\"T0\".\"MESSAGEGUID\" AS \"MESSAGEGUID_T0\" "
-                        + "FROM \"MPLHEADER\" AS \"T0\" ORDER BY \"T0\".\"MESSAGEGUID\" ASC " + "FETCH FIRST 10 ROWS ONLY";
+                        + "FROM \"MPLHEADER\" AS \"T0\" ORDER BY \"T0\".\"MESSAGEGUID\" ASC " + "LIMIT 10";
         testBuildSelectStatement(params, context.getDatabaseSystem(), expectedSelectStatment);
     }
 
@@ -321,7 +320,7 @@ public class SQLSelectBuilderTest {
     public void testBuildSelectStatementWithSelectTop() throws ODataException {
         String expectedSelectStmnt =
                 "SELECT \"T0\".\"MESSAGEGUID\" AS \"MESSAGEGUID_T0\" FROM \"MPLHEADER\" AS \"T0\" ORDER BY \"T0\".\"LOGSTART\" "
-                        + "DESC FETCH FIRST 12 ROWS ONLY";
+                        + "DESC LIMIT 12";
         testBuildSelectStatementWithSelectTop(context.getDatabaseSystem(), 12, expectedSelectStmnt);
     }
 
@@ -578,8 +577,7 @@ public class SQLSelectBuilderTest {
         SQLContext context = new SQLContext();
         String expected = "SELECT \"T0\".\"ID4_1\" AS \"ID4_1_T0\", \"T0\".\"ID4_2\" AS \"ID4_2_T0\", "
                 + "\"T0\".\"ID4_3\" AS \"ID4_3_T0\" " + "FROM \"ENTITY4_TABLE\" AS \"T0\" "
-                + "WHERE \"T0\".\"ID4_1\" = ? AND \"T0\".\"ID4_2\" = ? ORDER BY \"T0\".\"ID4_1\" ASC, \"T0\".\"ID4_2\" ASC "
-                + "FETCH FIRST 1000 ROWS ONLY";
+                + "WHERE \"T0\".\"ID4_1\" = ? AND \"T0\".\"ID4_2\" = ? ORDER BY \"T0\".\"ID4_1\" ASC, \"T0\".\"ID4_2\" ASC " + "LIMIT 1000";
         assertEquals(expected, q.buildSelect(context));
     }
 

@@ -8,7 +8,7 @@
     "joinColumn" : ["ID"],
     "manyToManyMappingTable" : {
       "mappingTableName": "USERSTOGROUP",
-      "mappingTableJoinColumn": "UserId"
+      "mappingTableJoinColumn": "USERID"
     }
   },
   "Id" : "ID"
